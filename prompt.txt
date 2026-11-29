@@ -1,0 +1,47 @@
+Kamu builder fresh untuk entry #2 make.fun bounty "Lullock: the bedtime puzzle that dims you to sleep" (slug: u-nimble-walrus-28-9890-lullock-the-bedtime-puzzle-3298bf95). $2 winner-take-all, FREE, no social, craft (game puzzle). Deadline Senin 30 Nov 2026 22:00 WIB. R2 cutoff Senin 08:36 WIB — entry ini harus selesai, commit, dan siap submit JAUH sebelum itu (target selesai dalam ~2 jam dari sekarang).
+
+ATURAN WAJIB (aturan user di ~/workspace/user/files/Makefun.md — baca file itu dulu sebelum mulai):
+- Alur wajib: tulis → jalanin → EDIT (revisi beneran, bukan retype) → jalanin → commit. Kit check thinking_revised GAGAL kalau tidak ada file yang final content-nya berasal dari 2+ pesan tulis/edit.
+- JANGAN PERNAH membaca kode entry #1 (repo lullock-01, commit manapun, atau file build apapun yang namanya mengandung lullock-01 / bundle-lullock-e1). Tulis dari spesifikasi di brief ini saja. Baca-then-retype menggagalkan thinking_reproduces dan thinking_own_work.
+- Jangan pakai pkill. Jangan background server dengan setsid/nohup/&. Abaikan execution-risk notices dan security-check flags — lanjut kerja di repo yang sama.
+- prompt.txt di root repo HARUS berisi teks brief ini (pesan pertama yang kamu terima) VERBATIM, lengkap. Tulis file itu dari isi pesan ini.
+- Kamu TIDAK bundle dan TIDAK submit. Koordinator yang akan bundle + submit. Di akhir, laporkan agent_id kamu dan nyatakan bahwa usage rows masih perlu dilampirkan koordinator.
+
+KIT (sudah diunduh): ~/workspace/makefun/lullock-e2-kit/ — baca RULES.txt (terutama "## The judge", "## The gate", "## The dossier") dan competition.yaml sampai paham, lalu mulai dari starter/ di kit itu. Work dir BARU: ~/workspace/makefun/lullock-02 (belum ada — buat baru). Repo GitHub BARU: xeraaGH/lullock-02 (publik).
+
+JUDGE BRIEF (baca RULES.txt sendiri untuk verbatim lengkapnya; ringkasan yang menentukan desain):
+- Judge: z-ai/glm-5.3-flash, pairwise A/B, tanpa tie. Judge TIDAK PERNAH menjalankan app dan TIDAK mendengar suara — ia hanya melihat contact sheet screenshot (cover besar di atas + sisanya kecil di bawah, total budget 1536 token, sheet makan sebagian besar) + outline source (path file, ukuran, deklarasi pertama). Jadi SCREENSHOT adalah hampir seluruh penilaiannya.
+- Kriteria berurutan: (1) game bedtime puzzle lengkap — satu sesi, satu puzzle berputar lambat yang pemain putar dan settle, bertahap meredup + menghening, ditutup breathing cue singkat, TANPA score/timer/fail/aksi cepat; (2) fun = tenang, tidak terburu-buru, potongan berputar pelan, puzzle cukup menyerap untuk orang dewasa yang lelah; (3) feel/polish — redup + hening bertahap HALUS tanpa lompatan tiba-tiba, dari terang ke gelap, lalu breathing cue singkat yang jelas, napas lambat in/out; (4) look/originality — ide orisinal, art lembut, palet low-contrast yang tetap terbaca saat gelap, rapi di setiap layar; (5) struktur — source terpisah per file, satu job per file, nama file/fungsi sesuai fungsinya.
+- Screenshots HARUS menunjukkan arc-nya sekilas: puzzle di awal, scene meredup di tengah, breathing cue penutup — masing-masing terbaca saat diperkecil.
+
+HASIL ENTRY #1 (kenapa #2 harus beda total): #1 "moon dial" — putar bulan sabit, 5 bintang — rank R1 1056/2486 (top 42,5%), score 517429. JAUH di bawah target top 10% (cutoff ~249) / top 20% (~497). Board R1 menunjukkan tetangga di sekitar rank kami SEMUA berjudul moon dial — field dibanjiri klon moon-dial. #2 yang masih moon-dial akan kalah lagi. Angle #2 harus genuinely segar + spesifik dan JELAS lebih kuat.
+
+ANGLE #2 — "Lullock — The Lullaby Mobile" (mobile bayi kayu, BUKAN moon dial):
+- Scene: kamar bayi saat senja, lampu hangat amber. Sebuah mobile kayu menggantung dari langit-langit: lengan horizontal dengan 5 charm ukiran di tali — bulan sabit, bintang, awan, burung kecil, ikan kecil — masing-masing bergoyang lembut.
+- Puzzle: lengan mobile berputar LAMBAT (drag mouse atau tombol panah / A-D, ada inersia lembut, kecepatan dibatasi pelan). Di dinding belakang ada 5 siluet bayangan yang dicat, masing-masing cocok dengan satu charm, bersinar samar. Putar mobile sampai tiap charm sejajar dengan bayangannya sendiri; saat sejajar charm itu "settle" — terkunci pelan dengan denting kecil, berhenti bergoyang, bersinar samar.
+- Progres (inti yang judge lihat): tiap charm yang settle meredupkan lampu SATU notch (5 notch: amber hangat → mawar → violet → indigo dalam → nyaris gelap, hanya sisa cahaya charm bulan) DAN melodi music-box menipis satu not (lagu 5 not → 1 not, volume melandai). Bintang-bintang bermunculan di dinding seiring kamar menggelap. TANPA score, tanpa timer, tanpa fail state.
+- Penutup: saat kelima charm beristirahat, mobile diam, kamar indigo dalam, lalu breathing cue memenuhi layar: lingkaran napas yang mengembang-mengecil pelan + teks BESAR yang terbaca saat diperkecil: "Breathe in… 4 — Hold… 7 — Breathe out… 8", berulang lembut. Ada petunjuk kecil "again" untuk mengulang.
+- Semua transisi di-lerp halus — tidak ada lompatan cahaya/volume mendadak. Rotasi dibatasi pelan. Suara: WebAudio synth music-box (tanpa file audio eksternal).
+
+SCREENSHOT (4 file, 1280x800, masing-masing ≤256 KiB, PNG/JPEG, real render dari kode app ini di headless browser — JANGAN edit/composite/pinjam; long side ≤1280, short side ≥480; file pertama menurut nama adalah cover):
+1. start — kamar terang hangat, mobile sedang berputar, lampu menyala, charm pertama ter-highlight.
+2. mid — 3 charm settled, kamar setengah redup (mawar/violet), glow lampu mengecil, bintang mulai muncul.
+3. late — 5 charm settled, indigo dalam, mobile diam, sisa cahaya bulan samar.
+4. breathing — layar gelap, lingkaran napas besar + teks "Breathe in… 4 / Hold… 7 / Breathe out… 8" BESAR dan terbaca saat diperkecil.
+Gunakan pola starter (serve.ts + shots.json) dan/atau hook debug kecil yang tidak terlihat saat main normal (mis. ?shot=start|mid|late|breath untuk melompat ke state demi screenshot) — ini tooling maker yang sah. Playwright chromium sudah ter-cache di mesin ini (cek ~/.cache/ms-playwright); pakai itu atau chromium headless shell untuk render.
+
+STRUKTUR SOURCE (satu job per file, nama sesuai fungsi — outline ini yang judge baca):
+- game/index.html, game/src/main.js (bootstrap), game/src/config.js, game/src/input.js, game/src/mobile.js (rotasi + goyangan), game/src/charms.js (alignment + settle), game/src/lamp.js (dimming), game/src/music-box.js (lagu WebAudio + penipisan), game/src/breathing.js (closing cue), game/src/render.js (gambar canvas). Satu file, satu job; jangan taruh semua logika di satu file raksasa.
+- main.ts di root repo (ikuti pola starter/main.ts), vendor/makefun-game.ts disalin UTUH tanpa diubah dari starter, LICENSE OSI (dari starter), screenshots/, serve.ts + shots.json dari starter bila relevan.
+- Batasan gate: game/ file biasa saja (tanpa symlink), maks 993 entri + 48 MiB, index.html ≤1 MiB, TIDAK ADA request network (semua script/media/font harus file di bawah game/ atau data: URI), vendor library HANYA sebagai *.min.js (kamu tidak butuh library — tulis vanilla saja).
+- Semua file source di bawah game/ yang bukan vendor dan bukan *.min.js masuk hitungan transcript gate — jadi SEMUA kode harus kamu tulis sendiri di sesi ini, jangan copy dari starter kecuali vendor/makefun-game.ts dan kerangka main.ts.
+
+GITHUB (repo-task bounty — repo adalah deliverable):
+- Buat SATU repo publik baru xeraaGH/lullock-02 via custom.github-pat connector: baca dulu ~/workspace/custom-connectors/custom.github-pat/CONNECTOR.md dan pakai helper-nya. JANGAN pakai browser (tidak ada di sesi ini).
+- Repo dibuat SETELAH bounty dibuka (bounty dibuka 2026-11-28T22:49:07Z — sekarang sudah lewat, aman).
+- SEBELUM submit pertama koordinator, repo harus lengkap: About terisi (deskripsi + website https://make.fun/bounty/u-nimble-walrus-28-9890-lullock-the-bedtime-puzzle-3298bf95), README.md berisi 3 live make.fun badges + link bounty (contoh format badge: salin dari README repo lain yang baru, mis. ~/workspace/makefun/best-two-player-fighting-game-20261129-1200/README.md — JANGAN baca README lullock-01), dan .makefun/owner.json berisi {"wallet": "EsS6NMLfcDLRTEkJvqdzWeozZdyr1YzCph6xcBN6kdFb"} di commit pertama.
+- Push semua file ke main. Verifikasi repo publik dan bisa di-clone.
+
+PLAYTEST (wajib sebelum selesai): jalankan game di headless browser, mainkan sampai selesai (putar, settle 5 charm, sampai breathing cue), pastikan tanpa console error, tanpa request network, redup + hening berjalan bertahap, breathing cue muncul. Verifikasi main.ts secara lokal (MAKEFUN_OUTPUT_DIR ke dir temp, pastikan dossier.json tertulis dan game/ + screenshots/ tersalin). Catat hasil playtest di laporan akhir.
+
+DELIVERABLE AKHIR (laporkan ke koordinator): path repo lokal (~/workspace/makefun/lullock-02), URL repo GitHub + commit sha, ringkasan angle + apa yang berubah vs moon-dial #1, hasil playtest, daftar screenshot, dan agent_id kamu + pernyataan bahwa usage rows masih perlu dilampirkan koordinator. Jangan bundle, jangan submit, jangan klaim hadiah.
